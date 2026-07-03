@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LongCat-2.0 大模型简报</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f0f2f5;color:#333;line-height:1.7;}
+    .container{max-width:900px;margin:0 auto;padding:40px 20px;}
+    .card{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,0.08);overflow:hidden;margin-bottom:32px;}
+    .hero{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:48px 40px;text-align:center;position:relative;overflow:hidden;}
+    .hero::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.1) 0%,transparent 70%);animation:pulse 4s ease-in-out infinite;}
+    @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+    .hero h1{font-size:2.6em;margin-bottom:8px;font-weight:700;position:relative;z-index:1;}
+    .hero .subtitle{font-size:1.15em;opacity:0.92;position:relative;z-index:1;}
+    .hero .badge{display:inline-block;background:rgba(255,255,255,0.2);backdrop-filter:blur(10px);padding:6px 18px;border-radius:20px;font-size:0.9em;margin-top:16px;position:relative;z-index:1;}
+    .section{padding:36px 40px;border-bottom:1px solid #f0f0f0;}
+    .section:last-child{border-bottom:none;}
+    .section h2{font-size:1.35em;color:#1a1a2e;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+    .icon{font-size:1.3em;}
+    .params-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:8px;}
+    .param-item{background:#f8f9fc;border:1px solid #e8ecf4;border-radius:12px;padding:20px;text-align:center;transition:transform 0.2s,box-shadow 0.2s;}
+    .param-item:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(102,126,234,0.15);}
+    .param-item .label{font-size:0.85em;color:#666;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;}
+    .param-item .value{font-size:1.6em;font-weight:700;color:#667eea;}
+    .param-item .desc{font-size:0.82em;color:#888;margin-top:4px;}
+    .highlights{list-style:none;padding:0;}
+    .highlights li{position:relative;padding:14px 16px 14px 46px;margin-bottom:12px;background:#f8f9fc;border-radius:10px;border-left:4px solid #667eea;}
+    .highlights li::before{content:"✦";position:absolute;left:16px;top:14px;color:#667eea;font-size:1.1em;}
+    .highlights li strong{color:#667eea;}
+    .timeline{position:relative;padding-left:30px;}
+    .timeline::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#667eea,#764ba2);border-radius:2px;}
+    .timeline-item{position:relative;margin-bottom:24px;}
+    .timeline-item:last-child{margin-bottom:0;}
+    .timeline-item::before{content:"";position:absolute;left:-24px;top:6px;width:12px;height:12px;background:#667eea;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px #667eea;}
+    .timeline-item .date{font-size:0.85em;font-weight:600;color:#667eea;margin-bottom:4px;}
+    .timeline-item .event{font-size:0.95em;color:#444;}
+    .sources{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+    .source-tag{background:#eef0fb;color:#667eea;padding:6px 14px;border-radius:20px;font-size:0.82em;font-weight:500;text-decoration:none;transition:background 0.2s;}
+    .source-tag:hover{background:#dde1f7;}
+    .footer{text-align:center;padding:24px;color:#999;font-size:0.85em;}
+    .footer span{color:#667eea;font-weight:600;}
+    @media(max-width:600px){
+      .hero{padding:36px 24px;}
+      .hero h1{font-size:1.9em;}
+      .section{padding:24px 20px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="card">
+      <div class="hero">
+        <h1>🐱 LongCat-2.0</h1>
+        <div class="subtitle">美团万亿参数大模型 · 全国产算力 · 正式开源</div>
+        <div class="badge">发布日：2026 年 6 月 30 日</div>
+      </div>
+
+      <div class="section">
+        <h2><span class="icon">📊</span> 核心规格</h2>
+        <div class="params-grid">
+          <div class="param-item">
+            <div class="label">总参数量</div>
+            <div class="value">1.6 T</div>
+            <div class="desc">1.6 万亿参数</div>
+          </div>
+          <div class="param-item">
+            <div class="label">激活参数</div>
+            <div class="value">~48 B</div>
+            <div class="desc">平均激活约 480 亿</div>
+          </div>
+          <div class="param-item">
+            <div class="label">架构</div>
+            <div class="value">MoE</div>
+            <div class="desc">混合专家架构</div>
+          </div>
+          <div class="param-item">
+            <div class="label">上下文</div>
+            <div class="value">1 M</div>
+            <div class="desc">原生百万 token</div>
+          </div>
+          <div class="param-item">
+            <div class="label">最大输出</div>
+            <div class="value">128 K</div>
+            <div class="desc">单次生成上限</div>
+          </div>
+          <div class="param-item">
+            <div class="label">训练算力</div>
+            <div class="value">50K</div>
+            <div class="desc">国产 GPU 卡集群</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2><span class="icon">🌟</span> 关键亮点</h2>
+        <ul class="highlights">
+          <li><strong>业界首个</strong>在五万卡<strong>国产算力集群</strong>上完成全流程训练与推理的万亿参数模型</li>
+          <li><strong>低成本</strong>：算力优化 + 技术突破，训练与推理成本均低于全球其他万亿参数级大模型</li>
+          <li><strong>Agentic 原生</strong>：支持工具调用、多步推理、代码生成等 Agent 核心能力</li>
+          <li><strong>全球开源</strong>：将同步开源 Infra 框架、推理引擎、模型参数等全套核心技术</li>
+          <li><strong>超长上下文</strong>：原生支持 1M tokens，最大输出 128K tokens</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section">
+        <h2><span class="icon">📅</span> 发布历程</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="date">2026 年 6 月 30 日</div>
+            <div class="event">正式版 LongCat-2.0 发布并宣布开源</div>
+          </div>
+          <div class="timeline-item">
+            <div class="date">发布前（预览期）</div>
+            <div class="event">预览版通过 <strong>OpenRouter</strong> 平台和 <strong>longcat.ai</strong> 向全球开发者开放调用</div>
+          </div>
+          <div class="timeline-item">
+            <div class="date">OpenRouter 调用量</div>
+            <div class="event">跻身全球大模型调用量<strong>前三</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section">
+        <h2><span class="icon">🛠️</span> 技术能力</h2>
+        <div class="params-grid">
+          <div class="param-item">
+            <div class="label">工具调用</div>
+            <div class="value" style="font-size:1.2em;">Function Calling</div>
+            <div class="desc">原生支持多工具编排</div>
+          </div>
+          <div class="param-item">
+            <div class="label">多步推理</div>
+            <div class="value" style="font-size:1.2em;">Chain-of-Thought</div>
+            <div class="desc">复杂任务分步拆解</div>
+          </div>
+          <div class="param-item">
+            <div class="label">代码生成</div>
+            <div class="value" style="font-size:1.2em;">CodeGen</div>
+            <div class="desc">多语言高质量输出</div>
+          </div>
+          <div class="param-item">
+            <div class="label">长文本</div>
+            <div class="value" style="font-size:1.2em;">超长上下文</div>
+            <div class="desc">百万 token 级别</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section">
+        <h2><span class="icon">🇨🇳</span> 产业意义</h2>
+        <ul class="highlights">
+          <li>国模 + 国芯全链路<strong>技术突破</strong>，证明国产算力已具备支撑前沿级万亿参数模型的工程能力</li>
+          <li>全流程基于<strong>国产 GPU 集群</strong>完成训练与推理，不依赖海外算力</li>
+          <li>开源 Infra 框架和推理引擎，降低国产大模型的开发与部署门槛</li>
+          <li>在<strong>AI Agent</strong> 方向具备业界竞争力，为全球开发者提供新的选择</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section">
+        <h2><span class="icon">🔓</span> 开源内容</h2>
+        <ul class="highlights">
+          <li>Infra 框架 — 全国产算力集群的工程化训练框架</li>
+          <li>推理引擎 — 针对 MoE 架构优化的高效推理引擎</li>
+          <li>模型参数 — 1.6T 完整权重对外开放</li>
+          <li>多平台同步开放，开发者友好接入</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section">
+        <h2><span class="icon">📰</span> 信息来源</h2>
+        <div class="sources">
+          <a class="source-tag" href="https://tech.meituan.com" target="_blank">美团技术博客</a>
+          <a class="source-tag" href="https://www.meituan.com/news" target="_blank">美团官网</a>
+          <a class="source-tag" href="https://www3.xinhuanet.com" target="_blank">新华网</a>
+          <a class="source-tag" href="https://zhuanlan.zhihu.com" target="_blank">知乎</a>
+          <a class="source-tag" href="https://news.qq.com" target="_blank">腾讯新闻</a>
+          <a class="source-tag" href="https://www.sohu.com" target="_blank">搜狐科技</a>
+          <a class="source-tag" href="https://baike.baidu.com" target="_blank">百度百科</a>
+          <a class="source-tag" href="https://segmentfault.com" target="_blank">SegmentFault</a>
+          <a class="source-tag" href="https://www.aihub.cn" target="_blank">AIHub</a>
+          <a class="source-tag" href="https://www.mornai.cn" target="_blank">Mornai</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>🐱 LongCat-2.0</span> · 简报由 AI 助手整理 · 2026 年 7 月 1 日
+    </div>
+
+  </div>
+</body>
+</html>

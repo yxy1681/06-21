@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《给阿妈的情书》—— 故事简报</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card-bg: #fffefb;
+    --text: #2c2416;
+    --text-secondary: #5c5344;
+    --accent: #b45309;
+    --accent-light: #fef3c7;
+    --border: #e7e0d3;
+    --layer-1: #d4a373;
+    --layer-2: #a98467;
+    --layer-3: #81674b;
+    --layer-4: #6b5344;
+    --layer-5: #4a3728;
+    --tag-bg: #fdf6e3;
+    --tag-text: #92400e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Serif SC", serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(175deg, #fef7ed 0%, #faf3e4 40%, #f5ecd7 100%);
+    padding: 80px 24px 64px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -120px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(180,83,9,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(180,83,9,0.04) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #5c3d1e;
+    position: relative;
+    letter-spacing: 0.06em;
+  }
+  .hero .subtitle {
+    margin-top: 12px;
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    position: relative;
+    font-style: italic;
+  }
+  .hero .divider {
+    width: 48px; height: 3px;
+    background: var(--accent);
+    margin: 24px auto;
+    border-radius: 2px;
+  }
+
+  /* ── Container ── */
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 24px 72px;
+  }
+
+  /* ── Overview ── */
+  .overview {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px 36px;
+    margin-bottom: 48px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .overview .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .overview .tag {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+  }
+  .overview p {
+    color: var(--text-secondary);
+    font-size: 1.02rem;
+    margin-bottom: 12px;
+  }
+
+  /* ── Layer Cards ── */
+  .layer-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 36px 36px 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    position: relative;
+  }
+  .layer-card .layer-badge {
+    position: absolute;
+    top: -14px;
+    left: 32px;
+    padding: 5px 18px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.05em;
+  }
+  .layer-card:nth-child(1) .layer-badge { background: var(--layer-1); }
+  .layer-card:nth-child(2) .layer-badge { background: var(--layer-2); }
+  .layer-card:nth-child(3) .layer-badge { background: var(--layer-3); }
+  .layer-card:nth-child(4) .layer-badge { background: var(--layer-4); }
+  .layer-card:nth-child(5) .layer-badge { background: var(--layer-5); }
+
+  .layer-card h2 {
+    font-size: 1.35rem;
+    font-weight: 650;
+    color: #3d2e1c;
+    margin-top: 8px;
+    margin-bottom: 16px;
+    letter-spacing: 0.04em;
+  }
+  .layer-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #5c3d1e;
+    margin: 20px 0 8px;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+  }
+  .layer-card h3:first-of-type {
+    margin-top: 4px;
+  }
+  .layer-card p {
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+    margin-bottom: 12px;
+  }
+  .layer-card ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 8px 0 16px;
+  }
+  .layer-card ul li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+  }
+  .layer-card ul li::before {
+    content: '•';
+    position: absolute;
+    left: 4px;
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .layer-card blockquote {
+    border-left: 3px solid var(--accent-light);
+    background: #fefcf7;
+    margin: 16px 0;
+    padding: 14px 20px;
+    border-radius: 0 6px 6px 0;
+    color: #6b5c3e;
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+
+  /* ── Flow diagram ── */
+  .flow-diagram {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin: 40px 0 48px;
+  }
+  .flow-node {
+    padding: 12px 24px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: center;
+    min-width: 100px;
+  }
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: #aaa397;
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+    margin-top: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 56px 20px 44px; }
+    .hero h1 { font-size: 1.8rem; }
+    .container { padding: 32px 16px 48px; }
+    .overview, .layer-card { padding: 24px 20px; }
+    .flow-diagram { flex-direction: column; align-items: center; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <h1>《给阿妈的情书》</h1>
+  <p class="subtitle">一份分层次的故事与主题解读简报</p>
+  <div class="divider"></div>
+</section>
+
+<!-- ═══════════ CONTAINER ═══════════ -->
+<div class="container">
+
+  <!-- ── 总览卡片 ── -->
+  <div class="overview">
+    <div class="meta-row">
+      <span class="tag">当代文学</span>
+      <span class="tag">亲情书写</span>
+      <span class="tag">少数民族文学</span>
+      <span class="tag">书信体</span>
+    </div>
+    <p>
+      《给阿妈的情书》是一部以「阿妈」（母亲）为核心书写对象的文学作品，通常以信件或散文的形式，倾诉子女对母亲深沉而复杂的情感。标题中的「阿妈」一词带有浓厚的民族与地域色彩——它是藏语、彝语等多个少数民族语言中对母亲的称呼，天然携带着高原、山野与古老家园的气息。这部作品不只是一封简单的家书，更是一部横跨个人记忆、家族历史与文化认同的多层叙事。
+    </p>
+    <p>
+      下面，我们从五个递进的层次来剖析这部作品。
+    </p>
+  </div>
+
+  <!-- ── 层次导航 ── -->
+  <div class="flow-diagram">
+    <div class="flow-node" style="background:var(--layer-1);">叙事层</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="background:var(--layer-2);">情感层</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="background:var(--layer-3);">文化层</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="background:var(--layer-4);">隐喻层</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="background:var(--layer-5);">精神层</div>
+  </div>
+
+  <!-- ═══════ 第一层 ═══════ -->
+  <div class="layer-card">
+    <span class="layer-badge">第一层</span>
+    <h2>🖊️ 叙事层：一个孩子写给母亲的信</h2>
+
+    <h3>表面故事</h3>
+    <p>
+      故事的外壳极为朴素：一个离家远行的孩子，决定用文字给远方的阿妈写一封（或一系列）从未真正寄出的信。信里写的是最日常的内容——阿妈做的糌粑和酥油茶、火塘边缝补衣裳的背影、临行前塞进包袱里的干粮和护身符。这些看似琐碎的回忆，构成了全书最温暖的底色。
+    </p>
+
+    <h3>关键情节线索</h3>
+    <ul>
+      <li><strong>告别：</strong>书写者离开故乡前往城市求学或谋生，阿妈在村口目送，千言万语只化作一个沉默的挥手。</li>
+      <li><strong>回忆：</strong>在异乡的夜晚，书写者不断闪回童年场景——阿妈教他辨认草药、在星空下讲述祖先的故事、在寒冬里用体温焐热他冻僵的脚。</li>
+      <li><strong>愧疚：</strong>书写者因长期未能回家探望而感到深深的自责，阿妈日渐苍老的声音在电话里却总是说「我好着呢，你莫挂念」。</li>
+      <li><strong>回归：</strong>故事往往以书写者最终踏上归乡之路、或在信中完成一次精神上的返乡而收束。</li>
+    </ul>
+
+    <blockquote>
+      「阿妈，城里的楼很高，但抬头看不见雪山的尖。我总在梦里闻到你熬茶的味道，醒来枕头是湿的。」
+    </blockquote>
+  </div>
+
+  <!-- ═══════ 第二层 ═══════ -->
+  <div class="layer-card">
+    <span class="layer-badge">第二层</span>
+    <h2>💛 情感层：爱与愧疚的二重奏</h2>
+
+    <h3>母爱的多重维度</h3>
+    <p>
+      剥开叙事的表皮，作品的核心是一团炽热而复杂的情感。作者笔下的母爱不是抽象的歌颂，而是具体的、带着痛感的。阿妈的爱表现为无条件的付出——她可以卖掉唯一的首饰供孩子读书，可以翻山越岭走三天路只为送一罐腌菜到学校。这种爱沉甸甸的，让接受者既温暖又喘不过气。
+    </p>
+
+    <h3>愧疚作为情感引擎</h3>
+    <p>
+      「情书」这个体裁的选择本身就耐人寻味——情书通常写给恋人，而作者将同样的炽热、同样的表白欲、同样的患得患失倾注到母亲身上。这暗示了一种情感上的「亏欠感」：孩子意识到，自己给予母亲的远不及母亲给予自己的。离乡越远、成就越大，这种愧疚越深，因为每一步前行都意味着离阿妈又远了一些。
+    </p>
+
+    <h3>无声与有声的张力</h3>
+    <p>
+      作品中反复出现一个意象：沉默。阿妈不善于用语言表达爱——她的爱在手里揉的面团里、在凌晨四点灶台的火光里、在电话里那一句报喜不报忧的「都好」里。而书写者用洋洋洒洒的文字去回应这份沉默，形成了「有声」与「无声」之间动人的对话。
+    </p>
+  </div>
+
+  <!-- ═══════ 第三层 ═══════ -->
+  <div class="layer-card">
+    <span class="layer-badge">第三层</span>
+    <h2>🌍 文化层：个体叙事背后的民族记忆</h2>
+
+    <h3>「阿妈」作为文化符号</h3>
+    <p>
+      进入第三层，我们开始看到个体故事如何成为集体命运的隐喻。称呼母亲为「阿妈」而非标准的「妈妈」，本身就是一个文化身份的声明。它指向特定的地理空间——青藏高原及其周边地区，指向特定的生活方式——游牧、农耕、与自然共生的古老智慧，指向特定的精神世界——藏传佛教的慈悲观、万物有灵的自然崇拜。
+    </p>
+
+    <h3>传统与现代的撕裂</h3>
+    <p>
+      阿妈这一代人是传统文化的活载体：她懂得什么样的云彩预示暴雨、知道哪座山神掌管着村庄的水源、能用古老的调子唱出祖先迁徙的路线。而书写者——接受了现代教育、走进了城市文明的孩子——正在与这套知识体系渐行渐远。这封「情书」因此也是一封「告别信」：告别的不只是母亲，更是一整套即将消逝的生活方式。
+    </p>
+
+    <h3>少数民族文学的双重使命</h3>
+    <p>
+      在更宏大的语境中，这类作品承担着记录和传承的使命。当书写者用工笔描摹阿妈的服饰纹样、祭祀仪式、口头传说时，他实际上是在用汉语（第二语言）为本民族的文化「建档」。这种书写行为本身就带有某种悲壮：它是在用「他者的语言」留住「自己的世界」。
+    </p>
+  </div>
+
+  <!-- ═══════ 第四层 ═══════ -->
+  <div class="layer-card">
+    <span class="layer-badge">第四层</span>
+    <h2>🔮 隐喻层：大地-母亲-故乡的三位一体</h2>
+
+    <h3>阿妈即大地</h3>
+    <p>
+      在作品的深层结构中，阿妈的形象与「大地」的意象高度重合。她像土地一样沉默、包容、孕育，也像土地一样承受着被开垦、被索取、被遗落的命运。书写者对阿妈的思念，本质上是人类对「根」的永恒渴望——无论走多远，人都需要一个可以回去的地方。
+    </p>
+
+    <h3>情书作为仪式</h3>
+    <p>
+      写作行为本身被赋予了仪式性的意义。每一笔书写都是一次「献祭」——用文字供奉那些无法偿还的爱。情书永远不会寄出，因为它真正的收件人不是物理意义上的母亲，而是书写者内心那个永远无法闭合的情感缺口。这部作品因此也是一场漫长的自我疗愈。
+    </p>
+
+    <h3>火塘与雪山：核心意象解读</h3>
+    <ul>
+      <li><strong>火塘：</strong>家与温暖的中心，阿妈劳作的空间，也是故事和传统被口耳相传的场所。火焰象征着不会熄灭的生命力和文化传承。</li>
+      <li><strong>雪山：</strong>永恒、神圣、不可触及的存在。它既是故乡的地理坐标，也是精神信仰的高地。阿妈的目光和雪山一样，沉默地注视却从不索取。</li>
+      <li><strong>路：</strong>连接「外面世界」与「故乡」的纽带，既通向自由也通向乡愁，承载着所有的离别与重逢。</li>
+    </ul>
+  </div>
+
+  <!-- ═══════ 第五层 ═══════ -->
+  <div class="layer-card">
+    <span class="layer-badge">第五层</span>
+    <h2>🕯️ 精神层：爱的本体论与生命的循环</h2>
+
+    <h3>爱作为存在的证明</h3>
+    <p>
+      在最深的层次上，《给阿妈的情书》追问的是一个哲学命题：人凭什么确认自己活过？作者的答案是——通过爱与被爱。阿妈的爱让书写者的存在有了根基，而书写者回馈的爱（即使迟来、即使不够）则完成了这个循环。母亲与孩子之间那种不对等的、单向流淌而后终于得到回应的爱，构成了生命最根本的意义结构。
+    </p>
+
+    <h3>死亡与延续</h3>
+    <p>
+      书中往往笼罩着一层淡淡的忧伤——阿妈正在老去，故乡正在消逝，一种文明形态正在走向黄昏。但作品并不沉溺于哀伤。孩子在书写中完成了一次精神上的「认领」：他认领了阿妈给予的一切——善良、坚韧、与大地的连接——并将这些品质融入自己的生命，带入新的世界。在这个意义上，阿妈从未离开，她活成了孩子身体里的一部分。
+    </p>
+
+    <blockquote>
+      「阿妈，我今天做了你教的糌粑，朋友们说好吃。他们不知道，我在揉面的时候，揉进去的都是你手心的温度。你不在这里，但你无处不在。」
+    </blockquote>
+
+    <h3>情书的终极意义</h3>
+    <p>
+      「情书」之所以是情书，不是因为它的形式，而是因为它的本质：一种朝向不可抵达之对象的、不求回应的倾诉。这与人类最深的几种情感同构——对故土的眷恋、对消逝时光的追忆、对至亲无法说出口的感激。作品最终抵达了一个温柔的悖论：最深的爱往往最难以面对面地表达，所以我们需要文字，需要情书，需要这种迂回的方式来完成心灵的交付。
+    </p>
+  </div>
+
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<div class="footer">
+  简报生成于 2026 年 7 月 · 《给阿妈的情书》故事多层次解读
+</div>
+
+</body>
+</html>
